@@ -47,8 +47,7 @@ const optionalEnvVars = {
 
   // Mobula API (optional - for enhanced token data with price changes)
   NEXT_PUBLIC_MOBULA_API_KEY:
-    process.env.NEXT_PUBLIC_MOBULA_API_KEY ||
-    "7b7ba456-f454-4a42-a80e-897319cb0ac1",
+    process.env.NEXT_PUBLIC_MOBULA_API_KEY || "",
   NEXT_PUBLIC_USE_MOBULA:
     process.env.NEXT_PUBLIC_USE_MOBULA === "true" || false, // Set to "true" to enable Mobula
 } as const;

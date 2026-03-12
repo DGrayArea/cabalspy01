@@ -16,14 +16,6 @@ import type {
   LineSeriesOptions,
 } from "lightweight-charts";
 import { 
-  BarChart3, 
-  TrendingUp, 
-  TrendingDown, 
-  Activity, 
-  Users, 
-  Zap, 
-  Copy, 
-  Loader2,
   ExternalLink
 } from "lucide-react";
 import { pumpFunService } from "@/services/pumpfun";
@@ -33,6 +25,8 @@ interface TokenChartProps {
   tokenSymbol: string;
   isPumpFun?: boolean;
   createdTimestamp?: number;
+  chainId?: string;
+  isMigrated?: boolean;
 }
 
 type Timeframe = "1m" | "5m" | "15m" | "1h" | "4h" | "6h" | "12h" | "24h";
@@ -45,7 +39,7 @@ export function TokenChart({
   createdTimestamp,
   chainId = "solana",
   isMigrated = false,
-}: TokenChartProps & { chainId?: string; isMigrated?: boolean }) {
+}: TokenChartProps) {
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<"Candlestick" | "Line"> | null>(null);
@@ -55,40 +49,49 @@ export function TokenChart({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Use native chart only for active pump.fun tokens
-  const useNativeChart = isPumpFun && !isMigrated;
+  const [useFallback, setUseFallback] = useState(false);
+
+  // Use native chart only for active pump.fun tokens that haven't failed to load data
+  const useNativeChart = isPumpFun && !isMigrated && !useFallback;
 
   // Initialize chart
   useEffect(() => {
     if (!useNativeChart || !chartContainerRef.current) return;
 
-    // Create chart with dark theme
+    // Create chart with Midnight Neon theme
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
       height: chartContainerRef.current.clientHeight,
       layout: {
         background: { color: "transparent" },
-        textColor: "#9ca3af",
+        textColor: "#94a3b8", // slate-400
       },
       grid: {
-        vertLines: { color: "#1f2937" },
-        horzLines: { color: "#1f2937" },
+        vertLines: { color: "rgba(30, 41, 59, 0.5)" }, // slate-800/50
+        horzLines: { color: "rgba(30, 41, 59, 0.5)" },
       },
       crosshair: {
         mode: 0,
+        vertLine: {
+          color: "rgba(34, 211, 238, 0.5)", // cyan-400/50
+          labelBackgroundColor: "#0891b2", // cyan-600
+        },
+        horzLine: {
+          color: "rgba(34, 211, 238, 0.5)",
+          labelBackgroundColor: "#0891b2",
+        },
       },
       rightPriceScale: {
-        borderColor: "#374151",
-        textColor: "#9ca3af",
+        borderColor: "rgba(255, 255, 255, 0.1)",
+        textColor: "#94a3b8",
         scaleMargins: {
           top: 0.1,
           bottom: 0.1,
         },
-        // Custom price formatter to handle small decimal values
         autoScale: true,
       },
       timeScale: {
-        borderColor: "#374151",
+        borderColor: "rgba(255, 255, 255, 0.1)",
         timeVisible: true,
         secondsVisible: false,
       },
@@ -98,26 +101,26 @@ export function TokenChart({
     const initialSeries =
       chartType === "candlestick"
         ? chart.addSeries(CandlestickSeries, {
-            upColor: "#10b981", // green
-            downColor: "#ef4444", // red
+            upColor: "#22d3ee", // cyan-400 (Neon)
+            downColor: "#f43f5e", // rose-500
             borderVisible: false,
-            wickUpColor: "#10b981",
-            wickDownColor: "#ef4444",
+            wickUpColor: "#22d3ee",
+            wickDownColor: "#f43f5e",
             priceFormat: {
               type: "price",
-              precision: 8, // Show up to 8 decimal places for small values
-              minMove: 0.00000001, // Minimum price movement
+              precision: 8,
+              minMove: 0.00000001,
             },
           } as CandlestickSeriesOptions)
         : chart.addSeries(LineSeries, {
-            color: "#3b82f6", // blue
+            color: "#22d3ee", // cyan-400
             lineWidth: 2,
             priceLineVisible: false,
             lastValueVisible: true,
             priceFormat: {
               type: "price",
-              precision: 8, // Show up to 8 decimal places for small values
-              minMove: 0.00000001, // Minimum price movement
+              precision: 8,
+              minMove: 0.00000001,
             },
           } as LineSeriesOptions);
 
@@ -169,7 +172,8 @@ export function TokenChart({
         );
 
         if (candles.length === 0) {
-          setError("No chart data available for this token");
+          // If no data is available on pump.fun, switch to fallback
+          setUseFallback(true);
           setLoading(false);
           return;
         }
@@ -254,28 +258,35 @@ export function TokenChart({
   if (!useNativeChart) {
     // Chain mapping for DexScreener
     const dexChain = chainId === "sol" || chainId === "solana" ? "solana" : chainId;
-    const embedUrl = `https://dexscreener.com/${dexChain}/${mintAddress}?embed=1&theme=dark`;
+    // Embed with primary color cyan
+    const embedUrl = `https://dexscreener.com/${dexChain}/${mintAddress}?embed=1&theme=dark&info=0&chart=1`;
 
     return (
       <div className="h-full w-full flex flex-col">
         <div className="mb-2 sm:mb-4 flex-shrink-0 flex items-center justify-between">
-          <h3 className="text-sm sm:text-base md:text-lg font-semibold truncate">
-            {tokenSymbol} Chart (DexScreener)
-          </h3>
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm sm:text-base md:text-lg font-bold text-white truncate">
+              {tokenSymbol}
+            </h3>
+            <span className="px-2 py-0.5 bg-panel-elev border border-white/10 rounded text-[10px] text-gray-400 font-medium">
+              LIVE CHART
+            </span>
+          </div>
           <a
             href={`https://dexscreener.com/${dexChain}/${mintAddress}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-primary hover:underline flex items-center gap-1"
+            className="text-xs text-primary hover:text-primary-light transition-colors flex items-center gap-1 font-medium"
           >
             View on DexScreener <ExternalLink className="w-3 h-3" />
           </a>
         </div>
-        <div className="flex-1 min-h-[300px] w-full bg-panel-elev rounded-lg overflow-hidden border border-gray-800/50">
+        <div className="flex-1 min-h-[350px] w-full bg-panel-elev/50 rounded-xl overflow-hidden border border-white/5 glass shadow-2xl">
           <iframe
             src={embedUrl}
             className="w-full h-full border-none"
             title={`${tokenSymbol} Chart`}
+            loading="lazy"
           />
         </div>
       </div>

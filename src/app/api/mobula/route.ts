@@ -12,8 +12,7 @@ const MOBULA_GET_API = "https://api.mobula.io/api/2/pulse";
 const MOBULA_POST_API = "https://pulse-v2-api.mobula.io/api/2/pulse"; // Use v2 API for POST
 const API_KEY =
   process.env.NEXT_PUBLIC_MOBULA_API_KEY ||
-  process.env.MOBULA_API_KEY ||
-  "7b7ba456-f454-4a42-a80e-897319cb0ac1";
+  process.env.MOBULA_API_KEY;
 
 // Retry helper function
 async function retryRequest<T>(
