@@ -510,13 +510,15 @@ export function CompactTokenCard({
     <>
       <Link
         href={`/${chainRoute}/${tokenAddress}`}
-        className={`block bg-panel ${
+        className={`block group relative overflow-hidden transition-all duration-300 transform hover:-translate-y-1 ${
           connectedGrid
-            ? "border-b border-r border-gray-700/50 rounded-none p-3"
-            : `border-2 border-gray-800/50 mb-2 rounded-xl p-3`
-        } hover:border-[var(--primary-border)] transition-all group cursor-pointer ${connectedGrid ? "" : "shadow-sm hover:shadow-md"}`}
+            ? "bg-slate-900/40 border-b border-r border-white/5 rounded-none p-4"
+            : `bg-slate-900/60 backdrop-blur-md border border-white/10 mb-3 rounded-2xl p-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-cyan-500/10 hover:border-cyan-500/30`
+        } cursor-pointer`}
         style={{ visibility: "visible", opacity: 1 }}
       >
+        {/* Glow Effect on Hover */}
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         <div className="flex items-start gap-2.5">
           {/* Left: Token Icon with Circular Bonding Progress */}
           <TooltipProvider delayDuration={200}>
@@ -572,12 +574,14 @@ export function CompactTokenCard({
                       }}
                     />
                   )}
-            <div className={`w-10 h-10 ${displaySettings?.circleImages ? "rounded-full" : "rounded-lg"} overflow-hidden relative group/token bg-panel-elev z-10 flex-shrink-0 border-2 border-gray-800/50`}>
-              {/* Fallback Gradient / Icon (Underneath) */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/30 via-purple-500/20 to-green-500/30 flex items-center justify-center text-lg z-0">
-                {token.icon && !token.icon.startsWith('http') && !token.icon.startsWith('data:') && !token.icon.startsWith('/')
-                  ? token.icon
-                  : token.symbol?.charAt(0).toUpperCase() || "🪙"}
+            <div className={`w-10 h-10 ${displaySettings?.circleImages ? "rounded-full" : "rounded-lg"} overflow-hidden relative group/token bg-panel-elev z-10 flex-shrink-0 border-2 border-white/10 shadow-inner`}>
+              {/* Fallback Premium Placeholder (Underneath) */}
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center z-0">
+                <div className="text-[10px] font-bold text-slate-500 tracking-tighter opacity-50">
+                  {token.symbol?.slice(0, 3).toUpperCase() || "TKN"}
+                </div>
+                {/* Subtle neon ring for placeholder */}
+                <div className="absolute inset-0 border border-white/5 rounded-full animate-pulse" />
               </div>
 
               {/* Token Image */}
@@ -769,7 +773,7 @@ export function CompactTokenCard({
 
             {/* Activity Icons Row - With Text Labels and Tooltips */}
             <TooltipProvider delayDuration={200}>
-            <div className="flex items-center gap-1.5 mb-2 flex-wrap">
+            <div className="flex items-center gap-2 mb-3 flex-wrap">
                 {/* Views Icon with Label and Tooltip */}
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -920,8 +924,8 @@ export function CompactTokenCard({
 
             {/* Price change + Bonding curve / Migrated tag */}
             <TooltipProvider delayDuration={200}>
-              <div className="mb-1.5 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="mb-3 space-y-2">
+                <div className="flex items-center justify-between gap-3 bg-white/5 rounded-xl p-2 border border-white/5">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="flex flex-col gap-0.5 cursor-help min-w-0 flex-1">
@@ -1137,7 +1141,7 @@ export function CompactTokenCard({
             {/* Metrics Row - More Colorful with Tooltips */}
             <TooltipProvider delayDuration={200}>
             <div
-              className={`flex items-center gap-2 ${displaySettings?.metricsSize === "large" ? "text-xs" : "text-[10px]"} flex-wrap ${displaySettings?.grey ? "text-gray-400" : ""}`}
+              className={`flex items-center gap-3 ${displaySettings?.metricsSize === "large" ? "text-[11px]" : "text-[10px]"} flex-wrap ${displaySettings?.grey ? "text-gray-500" : ""}`}
             >
                 {/* Market Cap with Tooltip */}
                 <Tooltip>
@@ -1494,7 +1498,7 @@ export function CompactTokenCard({
           </div>
 
           {/* Right: Buy Button */}
-          <div className="flex-shrink-0 flex flex-col items-end gap-1">
+          <div className="flex-shrink-0 flex flex-col items-end gap-2">
             <button
               onClick={async (e) => {
                 e.preventDefault();
@@ -1518,12 +1522,12 @@ export function CompactTokenCard({
                 }
               }}
               disabled={isQuickBuying}
-              className={`${displaySettings?.quickBuySize === "large" ? "px-3 py-2 text-xs" : displaySettings?.quickBuySize === "mega" ? "px-4 py-2.5 text-sm" : displaySettings?.quickBuySize === "ultra" ? "px-5 py-3 text-base" : "px-2.5 py-1.5 text-[10px]"} bg-primary-dark hover:bg-primary-darker disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap`}
+              className={`${displaySettings?.quickBuySize === "large" ? "px-4 py-2 text-xs" : displaySettings?.quickBuySize === "mega" ? "px-5 py-3 text-sm" : displaySettings?.quickBuySize === "ultra" ? "px-6 py-4 text-base" : "px-3 py-2 text-[10px]"} bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-[0_4px_15px_-3px_rgba(34,211,238,0.3)] active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap border border-white/10`}
             >
               {isQuickBuying ? (
                 <Loader2 className="w-3 h-3 animate-spin" />
               ) : (
-                <span>{quickBuyAmount}</span>
+                <span className="tracking-tight">{quickBuyAmount}</span>
               )}
               {chainLogoUrl && !chainLogoError ? (
                 <img
@@ -1573,7 +1577,7 @@ export function CompactTokenCard({
               </div>
             </div>
             <p className="text-xs text-gray-500 pt-2 border-t border-gray-800/50 w-full">
-              Requires "Holder" or "Pre-Sale" role.
+              Requires &quot;Holder&quot; or &quot;Pre-Sale&quot; role.
             </p>
           </div>
         </DialogContent>
