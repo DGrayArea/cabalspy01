@@ -775,64 +775,54 @@ function TokenDetailContent() {
       </header>
 
       {/* Main Content */}
-      <div className="w-full py-4 sm:py-6">
+      <div className="w-full py-6 sm:py-10">
         {/* Token Overview Card */}
-        <div className="px-3 sm:px-4 mb-4 sm:mb-6">
-          <div className="bg-panel border border-gray-800/50 rounded-xl p-4 md:p-6">
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div className="px-3 sm:px-4 mb-6 sm:mb-10">
+          <div className="bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-10 relative overflow-hidden">
+            {/* Background Glow */}
+            <div className="absolute top-0 right-0 w-1/3 h-full bg-cyan-500/5 blur-[100px] pointer-events-none" />
+
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 relative z-10">
               {/* Left: Token Info */}
-              <div className="flex items-start gap-4 flex-1">
+              <div className="flex items-start gap-6 flex-1">
                 {tokenImage && !imageError ? (
-                  <div
-                    className="relative w-20 h-20 md:w-24 md:h-24 flex-shrink-0"
-                    style={{
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                    }}
-                  >
+                  <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
                     <Image
                       src={tokenImage}
                       alt={tokenSymbol}
                       fill
-                      className="object-cover"
-                      style={{
-                        borderRadius: '50%',
-                      }}
-                      sizes="(max-width: 768px) 80px, 96px"
+                      className="object-cover rounded-3xl ring-4 ring-white/5 shadow-2xl"
+                      sizes="(max-width: 768px) 96px, 128px"
                       unoptimized
                       onError={() => setImageError(true)}
                     />
                   </div>
                 ) : (
-                  <div 
-                    className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-gradient-to-br from-primary/30 to-purple-500/20 flex items-center justify-center text-2xl md:text-3xl font-bold"
-                    style={{
-                      borderRadius: '50%',
-                    }}
-                  >
-                    {tokenSymbol?.[0]?.toUpperCase() || tokenName?.[0]?.toUpperCase() || "?"}
+                  <div className="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl flex items-center justify-center text-3xl md:text-4xl font-black text-slate-500 ring-4 ring-white/5">
+                    {tokenSymbol?.slice(0, 2).toUpperCase() || "?"}
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-2">
-                    <h2 className="text-2xl md:text-3xl font-bold truncate">
+                  <div className="flex items-center gap-3 mb-3">
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white truncate">
                       {tokenName}
                     </h2>
-                    <Shield className="w-5 h-5 text-green-400 flex-shrink-0" />
-                    <span className="px-2 py-1 bg-gray-800/50 rounded text-xs font-medium uppercase">
-                      {chain === "sol" || chain === "solana" ? "SOL" : "BSC"}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <Shield className="w-6 h-6 text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                      <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-black text-slate-400 tracking-widest uppercase">
+                        {chain === "sol" || chain === "solana" ? "Solana" : "BSC"}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-4 flex-wrap">
-                    <div className="flex items-center gap-2">
-                      <span className="text-gray-400 text-sm">Price:</span>
-                      <span className="text-lg font-semibold">
+                  <div className="flex items-center gap-6 flex-wrap mb-6">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl font-black text-white">
                         {formatCurrency(price)}
                       </span>
                       {priceChange !== 0 && (
-                        <span
-                          className={`text-sm flex items-center gap-1 ${
-                            priceChange >= 0 ? "text-green-400" : "text-red-400"
+                        <div
+                          className={`flex items-center gap-1 px-2 py-1 rounded-lg text-sm font-bold ${
+                            priceChange >= 0 ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400"
                           }`}
                         >
                           {priceChange >= 0 ? (
@@ -840,8 +830,8 @@ function TokenDetailContent() {
                           ) : (
                             <TrendingDown className="w-4 h-4" />
                           )}
-                          {formatPercentCompact(Math.abs(priceChange), false)} ({priceChangeLabel})
-                        </span>
+                          {formatPercentCompact(Math.abs(priceChange), false)}
+                        </div>
                       )}
                     </div>
                     <div className="flex items-center gap-2">
@@ -984,40 +974,32 @@ function TokenDetailContent() {
               </div>
 
               {/* Right: Key Metrics */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:min-w-[400px]">
-                <div className="bg-panel-elev rounded-lg p-3 border border-gray-800/50">
-                  <div className="text-xs text-gray-400 mb-1">Market Cap</div>
-                  <div className="text-lg font-bold">
+              <div className="grid grid-cols-2 gap-4 min-w-full md:min-w-[440px]">
+                <div className="bg-white/5 border border-white/5 rounded-2xl p-4 transition-colors hover:bg-white/10">
+                  <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Market Cap</div>
+                  <div className="text-xl font-black text-white">
                     {formatCurrency(marketCap)}
                   </div>
                 </div>
-                <div className="bg-panel-elev rounded-lg p-3 border border-gray-800/50">
-                  <div className="text-xs text-gray-400 mb-1">Liquidity</div>
-                  <div className="text-lg font-bold">
+                <div className="bg-white/5 border border-white/5 rounded-2xl p-4 transition-colors hover:bg-white/10">
+                  <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Liquidity</div>
+                  <div className="text-xl font-black text-white">
                     {formatCurrency(liquidity)}
                   </div>
                 </div>
-                <div className="bg-panel-elev rounded-lg p-3 border border-gray-800/50">
-                  <div className="text-xs text-gray-400 mb-1">24h Volume</div>
-                  <div className="text-lg font-bold">
+                <div className="bg-white/5 border border-white/5 rounded-2xl p-4 transition-colors hover:bg-white/10">
+                  <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">24h Volume</div>
+                  <div className="text-xl font-black text-white">
                     {formatCurrency(volume)}
                   </div>
                 </div>
-                <div className="bg-panel-elev rounded-lg p-3 border border-gray-800/50">
-                  <div className="text-xs text-gray-400 mb-1">B.Curve</div>
-                  <div className="text-lg font-bold">
-                    {(bondingCurveProgress ?? 0).toFixed(2)}%
-                  </div>
-                  {solReserves !== undefined && (
-                    <div className="text-xs text-gray-500 mt-1">
-                      {(solReserves ?? 0).toFixed(2)} SOL
-                      {solPrice && solReserves !== undefined && (
-                        <span className="text-gray-400 ml-1">
-                          ({formatCurrency((solReserves ?? 0) * solPrice)})
-                        </span>
-                      )}
+                <div className="bg-white/5 border border-white/5 rounded-2xl p-4 transition-colors hover:bg-white/10">
+                  <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Bonding Curve</div>
+                  <div className="flex items-center gap-2">
+                    <div className="text-xl font-black text-cyan-400">
+                      {(bondingCurveProgress ?? 0).toFixed(2)}%
                     </div>
-                  )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1125,13 +1107,13 @@ function TokenDetailContent() {
         <div className="px-3 sm:px-4 mb-4 sm:mb-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* Chart Area - 2/3 width on desktop */}
-            <div className="lg:col-span-2 bg-panel border border-gray-800/50 rounded-xl p-3 sm:p-4 md:p-6">
+            <div className="lg:col-span-2 bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-4 md:p-8 shadow-2xl">
               <div
-                className="bg-panel-elev rounded-lg border border-gray-800/50 p-2 sm:p-3 md:p-4 overflow-hidden flex flex-col"
+                className="bg-slate-950/50 rounded-2xl border border-white/5 p-2 sm:p-4 overflow-hidden flex flex-col"
                 style={{
                   height: "100%",
-                  minHeight: "300px",
-                  maxHeight: "600px",
+                  minHeight: "400px",
+                  maxHeight: "700px",
                 }}
               >
                 <TokenChart
@@ -1147,8 +1129,11 @@ function TokenDetailContent() {
 
             {/* Inline Trading Panel - 1/3 width on desktop */}
             {(chain === "sol" || chain === "solana") && (
-              <div className="bg-panel border border-gray-800/50 rounded-xl p-4 md:p-6">
-                <h3 className="text-lg font-bold mb-4">Trade</h3>
+              <div className="bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl">
+                <div className="flex items-center gap-2 mb-6">
+                  <Zap className="w-5 h-5 text-cyan-400" />
+                  <h3 className="text-xl font-black text-white uppercase tracking-tight">Execution</h3>
+                </div>
 
                 {/* Balances Display */}
                 {isAuthenticated && walletAddress && (
@@ -1184,16 +1169,16 @@ function TokenDetailContent() {
 
                 <div className="space-y-4">
                   {/* Trade Type Toggle */}
-                  <div className="flex bg-panel-elev rounded-lg p-1">
+                  <div className="flex bg-white/5 rounded-2xl p-1 border border-white/5">
                     <button
                       onClick={() => {
                         setTradeType("buy");
                         setTradeAmount("");
                       }}
-                      className={`flex-1 py-2 px-4 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`flex-1 py-3 px-4 rounded-xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer ${
                         tradeType === "buy"
-                          ? "bg-green-600 text-white"
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-green-500 text-slate-950 shadow-[0_0_15px_-3px_rgba(34,197,94,0.5)]"
+                          : "text-slate-500 hover:text-slate-300"
                       }`}
                     >
                       <TrendingUp className="w-4 h-4" />
@@ -1204,10 +1189,10 @@ function TokenDetailContent() {
                         setTradeType("sell");
                         setTradeAmount("");
                       }}
-                      className={`flex-1 py-2 px-4 rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`flex-1 py-3 px-4 rounded-xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer ${
                         tradeType === "sell"
-                          ? "bg-red-600 text-white"
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-red-500 text-slate-950 shadow-[0_0_15px_-3px_rgba(239,68,68,0.5)]"
+                          : "text-slate-500 hover:text-slate-300"
                       }`}
                     >
                       <TrendingDown className="w-4 h-4" />
@@ -1217,7 +1202,7 @@ function TokenDetailContent() {
 
                   {/* Amount Input */}
                   <div>
-                    <label className="block text-sm font-medium mb-2 text-gray-300">
+                    <label className="block text-[10px] font-black uppercase tracking-widest mb-2 text-slate-500">
                       Amount ({tradeType === "buy" ? "SOL" : tokenSymbol})
                     </label>
                     <div className="relative">
@@ -1227,7 +1212,7 @@ function TokenDetailContent() {
                         value={tradeAmount}
                         onChange={(e) => setTradeAmount(e.target.value)}
                         placeholder="0.0"
-                        className="w-full px-3 py-2 pr-14 bg-panel-elev border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
+                        className="w-full px-4 py-3 pr-14 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 text-white font-bold transition-all"
                       />
                       {tradeType === "buy" && solBalance > 0 && (
                         <button
@@ -1257,7 +1242,7 @@ function TokenDetailContent() {
 
                   {/* Slippage */}
                   <div>
-                    <label className="block text-sm font-medium mb-2 text-gray-300">
+                    <label className="block text-[10px] font-black uppercase tracking-widest mb-2 text-slate-500">
                       Slippage Tolerance (%)
                     </label>
                     <div className="flex gap-2">
@@ -1265,10 +1250,10 @@ function TokenDetailContent() {
                         <button
                           key={value}
                           onClick={() => setTradeSlippage(value)}
-                          className={`px-3 py-1 rounded text-sm transition-colors cursor-pointer ${
+                          className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                             tradeSlippage === value
-                              ? "bg-primary text-white"
-                              : "bg-panel-elev text-gray-400 hover:text-white"
+                              ? "bg-cyan-500/20 text-cyan-400 border-cyan-500/50"
+                              : "bg-white/5 text-slate-500 border-white/5 hover:text-slate-300"
                           }`}
                         >
                           {value}%
@@ -1280,7 +1265,7 @@ function TokenDetailContent() {
                         value={tradeSlippage}
                         onChange={(e) => setTradeSlippage(e.target.value)}
                         placeholder="Custom"
-                        className="w-20 px-2 py-1 bg-panel-elev border border-gray-700 rounded text-sm focus:outline-none focus:ring-2 focus:ring-primary text-white"
+                        className="w-20 px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/50 text-white font-bold"
                       />
                     </div>
                   </div>
@@ -1394,11 +1379,11 @@ function TokenDetailContent() {
                       parseFloat(tradeAmount) <= 0 ||
                       !isAuthenticated
                     }
-                    className={`w-full py-3 px-4 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`w-full py-4 px-4 rounded-2xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       tradeType === "buy"
-                        ? "bg-green-600 hover:bg-green-700 disabled:bg-gray-600"
-                        : "bg-red-600 hover:bg-red-700 disabled:bg-gray-600"
-                    } text-white disabled:cursor-not-allowed disabled:opacity-50`}
+                        ? "bg-green-500 hover:bg-green-400 text-slate-950 shadow-[0_4px_20px_-5px_rgba(34,197,94,0.5)]"
+                        : "bg-red-500 hover:bg-red-400 text-slate-950 shadow-[0_4px_20px_-5px_rgba(239,68,68,0.5)]"
+                    } disabled:cursor-not-allowed disabled:opacity-50 active:scale-95`}
                   >
                     {isTrading ? (
                       <>
@@ -1918,7 +1903,7 @@ function TokenDetailContent() {
               </div>
             </div>
             <p className="text-xs text-gray-500 pt-2 border-t border-gray-800/50 w-full">
-              Requires "Holder" or "Pre-Sale" role.
+              Requires &quot;Holder&quot; or &quot;Pre-Sale&quot; role.
             </p>
           </div>
         </DialogContent>

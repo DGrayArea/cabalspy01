@@ -3,53 +3,59 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Ash + Black palette */
-  --background: #0b0b0c;     /* app background - deep black */
-  --foreground: #f3f4f6;     /* text - ash */
-  --panel: #121214;          /* panel base */
-  --panel-elev: #17181a;     /* elevated hover/inner */
-  --muted: #9aa0a6;          /* muted ash */
+  /* Midnight Neon Palette */
+  --background: #020617;     /* Deep midnight black */
+  --foreground: #f8fafc;     /* Slate-50 text */
+  --panel: rgba(15, 23, 42, 0.7); /* Slate-900 with transparency */
+  --panel-elev: rgba(30, 41, 59, 0.8); /* Slate-800 with transparency */
+  --muted: #64748b;          /* Slate-500 */
 
-  /* Primary color - easily changeable */
-  /* To change the primary color, update these values:
-   * Example for purple: --primary: #a855f7; --primary-dark: #9333ea; etc.
-   * Example for green: --primary: #10b981; --primary-dark: #059669; etc.
-   * Example for orange: --primary: #f97316; --primary-dark: #ea580c; etc.
-   */
-  --primary: #3b82f6;        /* blue-500 - main primary color */
-  --primary-dark: #2563eb;   /* blue-600 - darker shade for buttons */
-  --primary-darker: #1d4ed8;  /* blue-700 - darkest shade for hover */
-  --primary-light: #60a5fa;   /* blue-400 - lighter shade */
-  --primary-lighter: #93c5fd; /* blue-300 - lightest shade */
-  --primary-bg: rgba(59, 130, 246, 0.1);     /* blue-500/10 - subtle background */
-  --primary-border: rgba(59, 130, 246, 0.2); /* blue-500/20 - border color */
-  --primary-text: #60a5fa;    /* blue-400 - text color */
+  /* Neon Primary - Cyan */
+  --primary: #22d3ee;        /* Cyan-400 */
+  --primary-dark: #0891b2;   /* Cyan-600 */
+  --primary-darker: #0e7490;  /* Cyan-700 */
+  --primary-light: #67e8f9;   /* Cyan-300 */
+  --primary-lighter: #a5f3fc; /* Cyan-200 */
+  --primary-bg: rgba(34, 211, 238, 0.1);     /* Cyan-400/10 */
+  --primary-border: rgba(34, 211, 238, 0.2); /* Cyan-400/20 */
+  --primary-text: #22d3ee;
+
+  /* Neon Secondary - Violet/Purple */
+  --secondary-neon: #a855f7;
+  --secondary-neon-light: #c084fc;
+
+  /* Neon Pink */
+  --accent-pink: #f472b6;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
 
   /* shadcn/ui CSS Variables */
   --card: var(--panel);
   --card-foreground: var(--foreground);
-  --popover: var(--panel);
+  --popover: #0f172a;
   --popover-foreground: var(--foreground);
-  --secondary: var(--panel-elev);
+  --secondary: #1e293b;
   --secondary-foreground: var(--foreground);
-  --muted: var(--panel-elev);
   --muted-foreground: var(--muted);
-  --accent: var(--panel-elev);
+  --accent: #1e293b;
   --accent-foreground: var(--foreground);
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.1);
-  --input: var(--panel-elev);
+  --input: #1e293b;
   --ring: var(--primary);
-  --radius: 0.5rem;
-  --sidebar: hsl(0 0% 98%);
-  --sidebar-foreground: hsl(240 5.3% 26.1%);
-  --sidebar-primary: hsl(240 5.9% 10%);
-  --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(240 4.8% 95.9%);
-  --sidebar-accent-foreground: hsl(240 5.9% 10%);
-  --sidebar-border: hsl(220 13% 91%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --radius: 0.75rem;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: var(--primary);
 }
 
 @theme inline {
@@ -81,52 +87,36 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --radius: var(--radius);
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
   }
 
   @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
   }
 
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+  @keyframes glow {
+    from { box-shadow: 0 0 5px var(--primary-bg), 0 0 10px var(--primary-bg); }
+    to { box-shadow: 0 0 20px var(--primary-bg), 0 0 30px var(--primary-bg); }
   }
 
-  @keyframes scroll-infinite {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
   }
 
   @keyframes marquee {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 }
 
@@ -134,6 +124,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.1), transparent 50%),
+    radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.05), transparent 30%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Theme utility classes */
@@ -141,7 +156,7 @@ body {
 .bg-panel { background-color: var(--panel); }
 .bg-panel-elev { background-color: var(--panel-elev); }
 .text-muted { color: var(--muted); }
-.border-panel { border-color: #222326; }
+.border-panel { border-color: rgba(255, 255, 255, 0.05); }
 
 /* Primary color utility classes */
 .bg-primary { background-color: var(--primary); }
@@ -151,48 +166,43 @@ body {
 .border-primary { border-color: var(--primary-border); }
 .bg-primary-subtle { background-color: var(--primary-bg); }
 
+/* Neon Glows */
+.neon-cyan { color: var(--primary); text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+.neon-border-cyan { border-color: var(--primary); box-shadow: 0 0 10px rgba(34, 211, 238, 0.3); }
+.neon-purple { color: var(--secondary-neon); text-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+.neon-border-purple { border-color: var(--secondary-neon); box-shadow: 0 0 10px rgba(168, 85, 247, 0.3); }
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: #0f172a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+  background: #334155;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: var(--primary-dark);
 }
 
 /* Hide scrollbar but keep scrolling functionality */
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;  /* Chrome, Safari and Opera */
+  display: none;
 }
 
 /* Smooth scrolling */
 .scroll-smooth {
   scroll-behavior: smooth;
-}
-
-.dark {
-  --sidebar: hsl(240 5.9% 10%);
-  --sidebar-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-primary: hsl(224.3 76.3% 48%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(240 3.7% 15.9%);
-  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
 }
 
 @layer base {
@@ -206,11 +216,9 @@ body {
 
 /* Temporary fix for lg:flex breakpoint issue - ensures hidden elements show on large screens */
 @media (min-width: 1024px) {
-  /* Target nav in header */
   header nav.hidden {
     display: flex !important;
   }
-  /* Target action buttons container - any hidden div that's a direct child of the flex container */
   header > div > div > div.hidden {
     display: flex !important;
   }

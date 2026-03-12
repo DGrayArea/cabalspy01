@@ -79,17 +79,24 @@ export function TokenMarquee({ tokens, speed = "normal" }: TokenMarqueeProps) {
       >
         {duplicatedTokens.map((token, index) => {
             const hasImageError = imageErrors.has(token.id);
-            // Prioritize priceChange24h from Mobula/Pumpfun
-            // If not available, fallback to the 24h slot (index 4) of percentages array
-            const priceChange = 
-              token.priceChange24h !== undefined 
-                ? token.priceChange24h 
-                : (token.percentages && token.percentages.length > 0
-                  ? token.percentages[4] !== undefined
-                    ? token.percentages[4]
-                    : token.percentages.reduce((sum, p) => sum + p, 0) /
-                      token.percentages.length
-                  : 0);
+
+            // Consistent price change logic
+            const priceChange = (() => {
+              if (token.priceChange24h !== undefined) return token.priceChange24h;
+
+              // Fallback to percentages array
+              if (Array.isArray(token.percentages) && token.percentages.length > 0) {
+                // If we have 5 slots, index 4 is usually 24h
+                if (token.percentages.length >= 5 && token.percentages[4] !== undefined) {
+                  return token.percentages[4];
+                }
+                // Otherwise use the last available slot
+                return token.percentages[token.percentages.length - 1];
+              }
+
+              return 0;
+            })();
+
             const isPositive = priceChange >= 0;
 
             // Get platform info using AI detector
@@ -146,8 +153,10 @@ export function TokenMarquee({ tokens, speed = "normal" }: TokenMarqueeProps) {
                   </div>
                 ) : (
                   <div className="relative w-10 h-10 flex-shrink-0">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 via-purple-500/20 to-green-500/30 flex items-center justify-center text-lg">
-                      {token.icon || "🪙"}
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 flex items-center justify-center">
+                      <div className="text-[10px] font-bold text-slate-500 tracking-tighter opacity-70">
+                        {token.symbol?.slice(0, 3).toUpperCase() || "TKN"}
+                      </div>
                     </div>
                     {/* Platform logo overlay - bottom right */}
                     {platformLogo && !hasPlatformLogoError ? (

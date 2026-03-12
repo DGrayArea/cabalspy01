@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, RefreshCw, Wallet, Menu, User, ArrowLeft } from "lucide-react";
+import { Search, RefreshCw, Wallet, Menu, ArrowLeft } from "lucide-react";
 import AuthButton from "@/components/AuthButton";
 import { useAuth } from "@/context/AuthContext";
 import { useViewport } from "@/context/ViewportContext";
@@ -62,17 +62,20 @@ export default function Navbar({
             )}
             <Link
               href="/"
-              className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 cursor-pointer group"
             >
-              <Image
-                src="/logo.jpg"
-                alt="Cabalspy Logo"
-                width={32}
-                height={32}
-                className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover ring-2 ring-gray-800/50 flex-shrink-0"
-                unoptimized
-              />
-              <span className="bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent text-base sm:text-xl font-bold whitespace-nowrap">
+              <div className="relative">
+                <Image
+                  src="/logo.jpg"
+                  alt="Cabalspy Logo"
+                  width={32}
+                  height={32}
+                  className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover ring-2 ring-white/10 flex-shrink-0 transition-transform group-hover:scale-110"
+                  unoptimized
+                />
+                <div className="absolute inset-0 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent text-base sm:text-xl font-black tracking-tighter whitespace-nowrap">
                 CABALSPY
               </span>
             </Link>

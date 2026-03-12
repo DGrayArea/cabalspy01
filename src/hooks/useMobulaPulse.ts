@@ -78,7 +78,7 @@ export function useMobulaPulse(enabled = env.NEXT_PUBLIC_USE_MOBULA) {
     }
 
     const apiKey = env.NEXT_PUBLIC_MOBULA_API_KEY;
-    if (!apiKey || apiKey === "7b7ba456-f454-4a42-a80e-897319cb0ac1") {
+    if (!apiKey) {
       const errorMsg = "Mobula API key not configured";
       setError(errorMsg);
       setIsLoading(false);
